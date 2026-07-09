@@ -1,14 +1,14 @@
-import { useQuery } from '@tanstack/react-query'
-import axios from 'axios'
+import { useQuery } from "@tanstack/react-query";
+import axios from "axios";
 
 function App() {
   const { data, isLoading, error } = useQuery({
-    queryKey: ['test'],
+    queryKey: ["test"],
     queryFn: async () => {
-      const res = await axios.get('/api/test')
-      return res.data
+      const res = await axios.get("/api/v1/test");
+      return res.data;
     },
-  })
+  });
 
   return (
     <div className="min-h-screen bg-gray-50 flex items-center justify-center">
@@ -37,7 +37,7 @@ function App() {
         )}
       </div>
     </div>
-  )
+  );
 }
 
-export default App
+export default App;
